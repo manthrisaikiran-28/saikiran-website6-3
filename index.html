@@ -1,35 +1,23 @@
 <html>
 <head>
-<title>JavaScript POP-UP and Functions Demo</title>
+<title>Password Visibility Toggle</title>
 </head>
 <body>
-<h2>Problem 1: Display Date in a Textbox</h2>
-<div class="container">
-<button onclick="displayDate()">Display Date</button>
-<input type="text" id="dateBox" readonly>
-<button onclick="calculateFactorial()">Calculate Factorial</button>
-</div>
+<h3>Password Visibility Toggle</h3>
+Password:
+<input type="password" id="pass">
+<br><br>
+<input type="checkbox" onclick="showHide()"> Show Password
 <script>
-function displayDate() {
-const today = new Date();
-document.getElementById("dateBox").value =
-(today.getMonth() + 1) + "/" +
-today.getDate() + "/" +
-today.getFullYear();
-}
-function calculateFactorial() {
-const input = prompt("Enter a non-negative integer to calculate its factorial:");
-const n = parseInt(input);
-if (isNaN(n) || n < 0) {
-alert("Invalid input. Please enter a valid non-negative integer.");
-return;
-}
-let result = 1;
-for (let i = 1; i <= n; i++) {
-result *= i;
-}
-alert("The factorial of " + n + " is " + result);
+function showHide() {
+var p = document.getElementById("pass");
+if (p.type == "password") {
+        p.type = "text";
+    } else {
+        p.type = "password";
+    }
 }
 </script>
+
 </body>
 </html>
